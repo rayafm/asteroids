@@ -3,6 +3,7 @@ import pygame
 
 # from constants.py into the current file
 from constants import *
+from player import Player
 
 def main():
     # initialize pygame
@@ -19,12 +20,21 @@ def main():
     
     # create the game loop
     var = True
+
+    # instantiate a Player object
+    x = SCREEN_WIDTH / 2
+    y = SCREEN_HEIGHT / 2
+    player_p = Player(x, y)
+
     while var:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
             
         screen.fill("black")
+
+        # re-render the player on the screen each frame
+        player_p.draw(screen)
 
         pygame.display.flip() 
     
