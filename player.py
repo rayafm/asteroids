@@ -30,9 +30,19 @@ class Player(CircleShape):
     def update(self, dt):
         keys = pygame.key.get_pressed()
 
+        if keys[pygame.K_w]:
+            # move forth
+            self.move(dt)
         if keys[pygame.K_a]:
             # go left
             self.rotate(-dt)
+        if keys[pygame.K_s]:
+            # move back
+            self.move(-dt)
         if keys[pygame.K_d]:
             # go right
             self.rotate(dt)
+
+    def move(dt):
+        forward = pygame.Vector2(0, 1).rotate(self.rotation)
+        self.position += forward * PLAYER_SPEED * dt
