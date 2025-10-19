@@ -33,6 +33,9 @@ def main():
             
         screen.fill("black")
 
+        # call the update method
+        player_p.update(dt)
+        
         # re-render the player on the screen each frame
         player_p.draw(screen)
 
