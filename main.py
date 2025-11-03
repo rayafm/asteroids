@@ -21,6 +21,10 @@ def main():
     # create the game loop
     var = True
 
+    # create Groups
+    updatables = pygame.sprite.Group()
+    drawables = pygame.sprite.Group()
+
     # instantiate a Player object
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
@@ -34,10 +38,11 @@ def main():
         screen.fill("black")
 
         # call the update method
-        player_p.update(dt)
+        updatables.update(dt)
         
         # re-render the player on the screen each frame
-        player_p.draw(screen)
+        for drawable in drawables:
+            drawable.draw(screen)
 
         pygame.display.flip() 
     
@@ -48,5 +53,7 @@ def main():
     # print(f"Screen width: {SCREEN_WIDTH}")
     # print(f"Screen height: {SCREEN_HEIGHT}")
 
+    Player.containers = (updatables, drawables)
+    
 if __name__ == "__main__":
     main()
