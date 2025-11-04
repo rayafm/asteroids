@@ -23,9 +23,8 @@ class Player(CircleShape):
         LINE_WIDTH = 2
         pygame.draw.polygon(screen, color, self.triangle(), LINE_WIDTH)
 
-    def rotate(dt):
+    def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
-        return self.rotation
     
     def update(self, dt):
         keys = pygame.key.get_pressed()
@@ -43,6 +42,6 @@ class Player(CircleShape):
             # go right
             self.rotate(dt)
 
-    def move(dt):
+    def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt

@@ -1,9 +1,9 @@
-# import open-source pygame library
 import pygame
 
-# from constants.py into the current file
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     # initialize pygame
@@ -24,6 +24,19 @@ def main():
     # create Groups
     updatables = pygame.sprite.Group()
     drawables = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
+    # set static containers field of Asteroid class
+    Asteroid.containers = (asteroids, updatables, drawables)
+
+    # set static containers field of AsteroidField class
+    AsteroidField.containers = updatables
+
+    # instantiate an AsteroidField object
+    asteroid_field = AsteroidField()
+
+    # set static containers field of Player class
+    Player.containers = (updatables, drawables)
 
     # instantiate a Player object
     x = SCREEN_WIDTH / 2
@@ -46,14 +59,12 @@ def main():
 
         pygame.display.flip() 
     
-    clock.tick(60)
-    dt = clock.tick(60) / 1000 # convert milliseconds to seconds 
+        clock.tick(60)
+        dt = clock.tick(60) / 1000 # convert milliseconds to seconds 
 
     # print("Starting Asteroids!")
     # print(f"Screen width: {SCREEN_WIDTH}")
     # print(f"Screen height: {SCREEN_HEIGHT}")
-
-    Player.containers = (updatables, drawables)
     
 if __name__ == "__main__":
     main()
