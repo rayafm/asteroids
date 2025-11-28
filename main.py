@@ -1,9 +1,11 @@
 import pygame
-
+import sys
 from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from logger import log_event
+from circleshape import CircleShape
 
 def main():
     # initialize pygame
@@ -52,7 +54,14 @@ def main():
 
         # call the update method
         updatables.update(dt)
-        
+
+        # check if any asteroid collides with the player
+        for asteroid in asteroids:
+            if player_p.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         # re-render the player on the screen each frame
         for drawable in drawables:
             drawable.draw(screen)
@@ -62,9 +71,11 @@ def main():
         clock.tick(60)
         dt = clock.tick(60) / 1000 # convert milliseconds to seconds 
 
-    # print("Starting Asteroids!")
-    # print(f"Screen width: {SCREEN_WIDTH}")
-    # print(f"Screen height: {SCREEN_HEIGHT}")
-    
+    print("Starting Asteroids")
+    print(f"Screen width: {SCREEN_WIDTH}")
+    print(f"Screen height: {SCREEN_HEIGHT}")
+
+
+
 if __name__ == "__main__":
     main()
