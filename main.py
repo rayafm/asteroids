@@ -4,8 +4,8 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
-from logger import log_event
-from circleshape import CircleShape
+from logger import *
+from shot import Shot
 
 def main():
     # initialize pygame
@@ -27,6 +27,7 @@ def main():
     updatables = pygame.sprite.Group()
     drawables = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # set static containers field of Asteroid class
     Asteroid.containers = (asteroids, updatables, drawables)
@@ -45,7 +46,11 @@ def main():
     y = SCREEN_HEIGHT / 2
     player_p = Player(x, y)
 
+    # set static containers field of Shot class
+    Shot.containers = (shots, updatables, drawables)
+
     while var:
+        log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
@@ -54,6 +59,8 @@ def main():
 
         # call the update method
         updatables.update(dt)
+
+        print("Shots:", len(shots))
 
         # check if any asteroid collides with the player
         for asteroid in asteroids:
@@ -67,8 +74,7 @@ def main():
             drawable.draw(screen)
 
         pygame.display.flip() 
-    
-        clock.tick(60)
+
         dt = clock.tick(60) / 1000 # convert milliseconds to seconds 
 
     print("Starting Asteroids")
