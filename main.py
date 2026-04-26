@@ -60,7 +60,7 @@ def main():
         # call the update method
         updatables.update(dt)
 
-        print("Shots:", len(shots))
+        # print("Shots:", len(shots))
 
         # check if any asteroid collides with the player
         for asteroid in asteroids:
@@ -70,10 +70,15 @@ def main():
                 sys.exit()
             
             for shot in shots:
+                # check if the shot collides with the asteroid
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
+
+                    # remove the object
                     shot.kill()
-                    asteroid.kill()
+
+                    # split the object
+                    asteroid.split()
 
 
         # re-render the player on the screen each frame
@@ -87,8 +92,6 @@ def main():
     print("Starting Asteroids")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-
-
 
 if __name__ == "__main__":
     main()
