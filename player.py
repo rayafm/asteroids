@@ -9,6 +9,9 @@ class Player(CircleShape):
         
         self.rotation = 0
 
+        # a shot cooldown timer
+        self.shot_ct = 0
+
     # in the player class
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -28,6 +31,7 @@ class Player(CircleShape):
         self.rotation += PLAYER_TURN_SPEED * dt
     
     def update(self, dt):
+        self.shot_ct -= dt
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_w]:
@@ -51,6 +55,10 @@ class Player(CircleShape):
         self.position += forward * PLAYER_SPEED * dt
     
     def shoot(self):
-        shot = Shot(self.position.x, self.position.y)
-        shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
-        print("Shot fired at", self.position)
+        if self.shot_ct > 0:
+            return
+        else:
+            self.shot_ct = PLAYER_SHOOT_COOLDOWN_SECONDS
+            shot = Shot(self.position.x, self.position.y)
+            shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+            print("Shot fired at", self.position)
